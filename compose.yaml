@@ -1,0 +1,12 @@
+services:
+  backup:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18736:18736"
+    environment:
+      TZ: Asia/Shanghai
+    volumes:
+      - backup-data:/data
+volumes:
+  backup-data: {}

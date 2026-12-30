@@ -1,0 +1,56 @@
+privacy_policy_link:
+  - https://zlhz.github.io/databass/privacy.html
+technical_support_link:
+  - https://github.com/zlhz/databass/issues
+source_code_link:
+  - https://github.com/zlhz/databass
+license_agreement_link:
+  - https://github.com/zlhz/databass/blob/main/LICENSE
+spec_version: "2.1"
+app_id: com.zlhz.databass
+version: 0.8.0
+support_arch: [amd64, arm64]
+product_series: [nasync]
+supports: [pc, app]
+tag_types: [backup]
+depend_fw_version: "1.20.0.0000"
+start_cmd: bin/databass --ugos
+open_type: inner
+proxy_path: api
+dynamic_port:
+  - key: http
+    protocol: tcp
+    scope: loopback
+    inject:
+      - type: env
+        name: APP_HTTP_PORT
+only_admin: true
+support_migration: false
+allow_add_access_path: true
+permissions:
+  - NETWORK.ACCESS_INTERNET
+  - SYSTEM.POST_NOTIFY
+install_risk:
+  zh-CN: 仅限管理员。应用将连接指定数据库并存储未脱敏的归档。卸载会删除应用私有数据，请将长期备份保存到授权目录。
+  en-US: Admins only. Database archives contain original data. Uninstalling removes private app data. Keep backups in authorized folders.
+parameters:
+  - key: BACKUP_FOLDER
+    type: path
+    required: false
+    changeable: true
+    i18n:
+      en-US:
+        name: Backup folder
+        description: Optional. Grant read and write access, then register the folder in Storage.
+      zh-CN:
+        name: 备份文件夹
+        description: 可选。请授权读写，进入数据酷后在“存储位置”登记该目录。
+i18n:
+  en-US:
+    name: databass
+    description: Schedule MySQL backups to files or selected databases, manage archives and restore data.
+    author: databass
+  zh-CN:
+    name: 数据酷
+    description: 批量选择 MySQL 数据库，定时备份到文件或单向覆盖指定目标库，管理历史归档并恢复数据。
+    author: databass

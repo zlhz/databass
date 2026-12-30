@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>数据酷隐私政策 | databass Privacy Policy</title>
+<style>body{font:16px/1.8 system-ui,sans-serif;color:#182d4b;max-width:760px;margin:4vh auto;padding:0 6% 6vh}h1{line-height:1.3}h2{font-size:1.25rem;margin-top:2em}a{color:#1748bb}li{margin-bottom:.6em}hr{border:0;border-top:1px solid #cedbea;margin:3em 0}</style></head>
+<body><main><a href="#english">English</a>
+<h1>数据酷隐私政策</h1>
+<p>适用于绿联 NAS 版数据酷（com.zlhz.databass）。开发者为开源项目维护者 zlhz。更新及生效日期为 2026 年 12 月 30 日。</p>
+<p>数据酷在你的 NAS 上运行。开发者不运营备份中转服务器，不接收数据库凭据或备份内容，不接入广告或行为分析。请仅处理你有权管理的数据。</p>
+<h2>个人信息收集与使用清单</h2>
+<ul>
+<li>首次使用时，应用在当前浏览器保存政策版本的同意标记。确认后，通过绿联获取短期令牌，由系统网关传递用户 ID、用户名和用户类型，用于验证管理员权限。应用不保存绿联账号密码或长期留存令牌。</li>
+<li>添加连接时，你提供数据库地址、端口、库名、用户名、密码和可选 CA 证书。应用读取实例标识及表信息，用于验证、备份和恢复。定时执行需要保存连接配置。按表增量会读取实例级日志事件描述，可能涉及其他库。应用保存日志位置，不归档原始日志。增量下载含历史版本。目标变化检查会保存目标库导出的摘要。</li>
+<li>执行备份时，应用读取所选库的结构和数据，可能包含个人信息或敏感信息。归档保存在应用私有目录或你授权的文件夹。下载会在所用设备上产生副本。确认恢复后，应用向指定目标库写入数据，可能覆盖原有内容。授权同步后先归档源库，再按所选规则决定是否写入目标库。仅写空库时跳过已有表的目标，选择覆盖时可能替换已有内容。写入前保存目标回退备份。</li>
+<li>应用读取授权目录、权限和磁盘空间，并记录计划、文件索引、任务时间、操作结果、错误与通知，供调度、核验和排错使用。操作日志保留最近 200 条。</li>
+</ul>
+<h2>个人信息共享清单</h2>
+<p>应用通过网络访问你指定的 MySQL 服务器，并按配置传输认证信息及业务数据。启用系统通知或发送测试时，应用向绿联通知中心提交任务名称、结果或告警，管理员组可见。系统的消息同步取决于你的绿联设置。请勿将敏感信息写入任务名。跨境服务器、下载及后续共享由管理者选择，请先确认有权传输。</p>
+<p>仅在你打开外部网页或主动反馈时，GitHub 等网站会接收浏览器的网络请求及你提交的信息，适用其<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">隐私声明</a>。应用不向广告商出售或提供个人信息。</p>
+<h2>第三方 SDK 清单</h2>
+<p>绿联提供的 @ugreen-nas/core 通过绿联宿主接口按请求取得短期令牌，用于管理员身份验证。目录授权和系统通知通过 NAS 本机接口处理。随包提供的 MySQL 客户端使用连接参数完成导出和恢复。应用未集成广告或统计 SDK。</p>
+<h2>保存、安全与删除</h2>
+<p>应用将连接配置和业务记录加密保存在 NAS，密钥存放在应用数据目录。客户端运行时使用临时配置文件。压缩归档本身未加密，请限制目录权限、使用加密存储及校验服务器身份的 TLS 连接。不要将 NAS 内部端口对外开放。</p>
+<p>管理员可在应用中查询、更正及移除连接、停止或删除计划、关闭通知，在应用中心撤销目录授权。清理建议不会自动删除文件。移入回收站后仍需确认永久删除。删除连接不会清除已有归档。其余配置与记录会保留至移除、滚动清理或清除应用数据。卸载前请另存重要归档。共享文件、下载副本、目标数据库和系统通知需在各自位置管理。</p>
+<p>如需撤回同意，请先停用计划和应用，再清除浏览器中本应用的站点数据。仅关闭窗口不会停止已有计划。如要删除归档内某条记录，请联系数据库管理者处理源数据和历史副本。未成年人请由监护人协助使用。</p>
+<h2>反馈和变更</h2>
+<p>请通过<a href="https://github.com/zlhz/databass/issues">项目反馈页</a>联系维护者，提出访问、更正、删除、投诉或其他隐私请求。该页面公开，请只描述问题类型，切勿上传密码、个人信息、日志原文或备份。政策更新将发布在此页，重大变更将再次提示确认。</p>
+<hr><section id="english" lang="en"><h1>databass Privacy Policy</h1>
+<p>UGREEN NAS edition, com.zlhz.databass. Maintained by zlhz. Updated and effective December 30, 2026.</p>
+<p>databass runs on your NAS. The maintainer receives no database credentials or archives and runs no backup relay, advertising or analytics service. Only process data you are authorized to manage.</p>
+<h2>Information used</h2>
+<p>The browser stores a policy acceptance flag. After acceptance, the UGREEN gateway supplies a short-lived token and account ID, name and type to verify administrator access. The app does not store NAS passwords or persist tokens.</p>
+<p>We use the database endpoint, database name, credentials, optional CA certificate, instance ID and table metadata for connections and tasks. Table-level incremental plans inspect instance-wide log event descriptions that may involve other databases. We keep checkpoints, omit raw logs and include historical versions in downloads. Change protection stores a digest of the target export. Backups contain schema and original records, which may include sensitive personal data. They are stored on the NAS in private or authorized storage. Downloads create separate copies. Confirmed restores write to and may overwrite the selected database. Authorized sync plans archive the source. Empty-only plans skip destinations containing tables. Overwrite policies may replace existing tables. A rollback copy is saved before writing.</p>
+<p>Authorized paths, access rights, free space, schedules, archive indexes, task times, results, errors and notifications support scheduling and troubleshooting. The operation log retains the latest 200 entries.</p>
+<h2>Sharing and third-party software</h2>
+<p>Network access connects to MySQL servers you specify. Check authorization before transferring data to another country. UGREEN’s @ugreen-nas/core SDK requests a temporary token through the host for authentication. Local system APIs handle directory access and notifications. Optional notifications send plan names and outcomes or alerts to NAS administrators through UGREEN, subject to system sync settings. Avoid sensitive plan names. MySQL clients use your connection settings to export and restore records. We do not sell personal information. External pages and feedback are subject to the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+<h2>Storage and choices</h2>
+<p>Configuration and records are encrypted locally with a key stored in the app data directory. Clients use temporary configuration files. Compressed archives are not encrypted. Restrict access, use encrypted storage and verify server identity with TLS.</p>
+<p>Admins can review, edit or remove connections, disable plans and notifications, and revoke folder access. Removing a connection leaves archives intact. Cleanup requires confirmation, including permanent deletion from trash. Other records remain until removed, rotated or app data is cleared. Save important archives before uninstalling. Manage shared files, downloads, restored records and NAS messages separately.</p>
+<p>To withdraw consent, stop scheduled tasks and the app, then clear its browser site data. Closing a window alone does not stop tasks. Ask the database administrator to handle individual records and historical copies. Minors should seek guardian assistance.</p>
+<h2>Contact and updates</h2>
+<p>For access, correction, deletion, complaints or questions, contact the maintainer via <a href="https://github.com/zlhz/databass/issues">GitHub Issues</a>. Requests are public. Describe the issue without personal details, credentials, raw logs or archives. Updates appear here. Material changes will prompt renewed consent.</p></section></main></body></html>

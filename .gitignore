@@ -1,0 +1,37 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local.*
+*.cnf
+*.pem
+*.key
+*.p12
+*.sig
+secrets/
+
+# Runtime data and backups
+/data/
+backups/
+*.sql
+*.sql.gz
+*.dump
+*.db
+*.db-*
+*.sqlite*
+*.log
+
+# Build outputs and local tools
+node_modules/
+dist/
+bin/
+*.upk
+.idea/
+.vscode/
+.DS_Store
+/backend/icon_windows_amd64.syso
+/frontend/test-results/
+/frontend/playwright-report/
+
+# Local design sources and planning notes
+/docs/

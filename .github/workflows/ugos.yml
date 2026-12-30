@@ -1,0 +1,87 @@
+name: UGOS release build
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number (1 to 9999)
+        required: true
+        default: '1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ugos.yml'
+      - 'ugos/site/**'
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ugos/site
+      - uses: actions/deploy-pages@v4
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BUILD: ${{ inputs.build || '1' }}
+      UGCLI: ${{ github.workspace }}/bin/ugcli
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache-dependency-path: backend/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libarchive-tools
+          mkdir -p bin
+          curl --retry 3 -fsSL https://osswaf.ugnas.com/pro/ugcli/download/ugcli-v1.1.0.31-linux-amd64 -o "$UGCLI"
+          echo "1156e7d5a980cfad4bd6f3bc08f09fd14918f2ae8a7e6632e8e052d24a87b3b6  $UGCLI" | sha256sum -c -
+          chmod 755 "$UGCLI"
+          npm ci --prefix frontend --legacy-peer-deps
+      - name: Build NAS packages
+        run: node ugos/build.mjs "$BUILD"
+      - name: Verify Linux service and packages
+        run: |
+          (cd backend && go test -count=1 ./... && go vet ./...)
+          mkdir release
+          cp bin/ugos-*/build_dir/pkgs/upk/*.upk release/
+          cd release
+          test "$(ls *.upk | wc -l)" -eq 2
+          sha256sum *.upk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: databass-nasync
+          path: release/
+          retention-days: 5
+      - name: Test database transfer on a disposable MySQL instance
+        working-directory: backend
+        run: |
+          umask 077
+          db=$(mktemp -d)
+          /usr/sbin/mysqld --no-defaults --secure-file-priv=NULL --initialize-insecure --datadir="$db/data"
+          /usr/sbin/mysqld --no-defaults --secure-file-priv=NULL --datadir="$db/data" --socket="$db/mysql.sock" --port=13306 --bind-address=127.0.0.1 --mysqlx=OFF --pid-file="$db/mysql.pid" --log-error="$db/mysql.log" --daemonize
+          trap 'kill "$(cat "$db/mysql.pid")"' EXIT
+          pw=$(openssl rand -hex 24)
+          mysql --no-defaults -uroot -S "$db/mysql.sock" <<< "ALTER USER 'root'@'localhost' IDENTIFIED BY '$pw'"
+          printf '[client]\nuser=root\npassword=%s\n' "$pw" > "$db/client.cnf"
+          export DATABASS_TEST_ADMIN_CNF="$db/client.cnf" DATABASS_TEST_PORT=13306
+          export DATABASS_TEST_UUID=$(mysql --defaults-file="$db/client.cnf" -h127.0.0.1 -P13306 -NB -e 'SELECT @@server_uuid')
+          go test -tags=integration -count=1 -run '^TestIsolatedMySQL$' .

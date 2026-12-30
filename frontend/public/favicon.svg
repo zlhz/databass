@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>数据酷 · databass</title>
+  <path fill="#ee843b" d="M1 23V6Q1 3 4 3H11L14 6H22Q25 6 25 9V23Z"/>
+  <rect fill="#fff2db" x="3" y="7" width="21" height="8" rx="1.5"/>
+  <rect fill="#ffa358" x="1" y="9" width="24" height="17" rx="2.8"/>
+  <circle fill="#fffcf6" cx="9" cy="17.5" r="6.6"/>
+  <path fill="none" d="M5.5 14.6a4.5 4.5 0 1 1-.7 4.6" stroke="#1765c6" stroke-width="2.1" stroke-linecap="round"/>
+  <path fill="#1765c6" d="m4 12 4 4-4.8.8Z"/>
+  <path fill="none" stroke="#1765c6" stroke-width="1.5" stroke-linecap="round" d="M9 15.5v2l1.7 1.2"/>
+  <path fill="#a8bdd5" d="m16 18 3.2-3h10Q31 15 31 17v9l-3 3H18Z"/>
+  <rect x="16" y="18" width="13" height="11" rx="2" fill="#dae7f5"/>
+  <path d="M19 21h7m-7 5h7" stroke="#193e66" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 21h.1m-.1 5h.1" stroke="#65ffce" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

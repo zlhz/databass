@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>数据酷 · databass</title>
+  <defs>
+    <linearGradient id="tab" x2="0" y2="1">
+      <stop stop-color="#ffb368"/><stop offset=".52" stop-color="#ef8043"/><stop offset="1" stop-color="#da6136"/>
+    </linearGradient>
+    <linearGradient id="folder" x1=".21" y1="0" x2=".47" y2="1">
+      <stop stop-color="#ffcb82"/><stop offset=".45" stop-color="#ffab62"/><stop offset="1" stop-color="#ff895c"/>
+    </linearGradient>
+    <linearGradient id="sheet" x2=".15" y2="1">
+      <stop stop-color="#fffef9"/><stop offset="1" stop-color="#ffefd5"/>
+    </linearGradient>
+    <linearGradient id="return" x1=".7" y1="0" x2=".3" y2="1">
+      <stop stop-color="#41b6f5"/><stop offset="1" stop-color="#1164ca"/>
+    </linearGradient>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#eef6ff"/><stop offset=".17" stop-color="#d8e5f4"/>
+      <stop offset=".81" stop-color="#afc2da"/><stop offset="1" stop-color="#94aac4"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".64" y1=".1" x2=".3" y2=".95">
+      <stop stop-color="#c3d3e5"/><stop offset="1" stop-color="#f5faff"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2=".7" y2=".2">
+      <stop stop-color="#b8cadf"/><stop offset=".39" stop-color="#91a9c5"/><stop offset="1" stop-color="#7893b2"/>
+    </linearGradient>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#112d53"/><stop offset="1" stop-color="#285581"/>
+    </linearGradient>
+  </defs>
+  <!-- 档案夹与内页 -->
+  <path fill="url(#tab)" d="M94 235Q94 170 159 170H334Q366 170 386 194L422 234Q437 251 466 251H694Q754 251 754 311V720Q754 790 684 790H165Q94 790 94 720Z"/>
+  <path fill="#ffc786" d="M94 241Q94 170 159 170H334Q366 170 386 194L422 234Q437 251 466 251H694Q754 251 754 311Q750 262 691 262H462Q432 262 413 241L378 202Q360 181 331 181H162Q102 181 94 241Z"/>
+  <rect x="139" y="290" width="577" height="242" rx="35" fill="#ffe5c0"/>
+  <rect x="126" y="311" width="606" height="253" rx="37" fill="url(#sheet)"/>
+  <path fill="#e37643" d="M80 428Q80 361 147 361H710Q776 361 776 428V728Q776 802 701 802H155Q80 802 80 728Z"/>
+  <rect x="80" y="351" width="696" height="439" rx="69" fill="url(#folder)"/>
+  <path fill="#ffe2ab" d="M80 425Q80 351 149 351H707Q776 351 776 425Q772 362 704 362H152Q85 362 80 425Z"/>
+  <!-- 回退时钟 -->
+  <circle cx="322" cy="574" r="161" fill="#e28043" opacity=".42"/>
+  <circle cx="322" cy="565" r="161" fill="url(#sheet)"/>
+  <path d="M235 505A107 107 0 1 1 219 598" fill="none" stroke="url(#return)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M209 477Q211 463 222 472L280 516Q293 527 276 531L207 545Q195 548 197 535Z" fill="#37a8ee"/>
+  <path d="M322 503V566L365 592" stroke="#196aca" stroke-width="29" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- 双盘备份设备 -->
+  <path d="M479 624Q479 580 512 556L610 487Q632 471 670 473L776 479V728Q776 802 701 802H479Z" fill="#963d17" opacity=".14"/>
+  <g transform="matrix(1 .071 0 1 494 558)">
+    <path fill="#aec2da" d="M268 5H356V245L330 273H268Z"/>
+    <rect width="360" height="281" rx="46" fill="url(#case)"/>
+    <path fill="url(#side)" d="M314 281Q360 275 360 234V46Q360 21 330 9L435-63Q456-51 456-22V156Q456 190 435 205L355 268Q340 281 318 281Z"/>
+    <path fill="url(#top)" d="M0 46Q0 24 21 7L105-61Q120-73 147-73H399Q430-73 443-58L367 6Q356 16 334 12Q325 10 308 10H47Q9 10 0 46Z"/>
+    <path d="M3 36Q10 6 48 6H307C329 6 343 16 360 4L439-60" fill="none" stroke="#fff" stroke-width="5" opacity=".64"/>
+    <g fill="#f2f8ff" opacity=".52">
+      <rect x="37" y="55" width="286" height="74" rx="23"/>
+      <rect x="37" y="160" width="286" height="74" rx="23"/>
+    </g>
+    <g fill="url(#bay)">
+      <rect x="37" y="50" width="286" height="73" rx="22"/>
+      <rect x="37" y="155" width="286" height="73" rx="22"/>
+    </g>
+    <path stroke="#6583a5" stroke-width="13" stroke-linecap="round" d="M76 86H181M76 191H181"/>
+    <circle cx="280" cy="86" r="14" fill="#61e9bf"/>
+    <circle cx="280" cy="191" r="14" fill="#61e9bf"/>
+  </g>
+</svg>
